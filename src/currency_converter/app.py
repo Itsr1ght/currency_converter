@@ -11,7 +11,7 @@ from .routers import api, templates
 
 prodution = os.getenv("PROD") or False
 
-app = FastAPI(title="Currency Converter", debug=not prodution, version=VERSION)
+app = FastAPI(title="Currency Converter", debug=(not prodution), version=VERSION)
 app.include_router(api.router)
 app.include_router(templates.router)
 

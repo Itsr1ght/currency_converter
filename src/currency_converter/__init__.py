@@ -1,4 +1,5 @@
 import logging
+import os
 
 import uvicorn
 
@@ -9,9 +10,15 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
 
+prodution = os.getenv("PROD") or False
+
 
 def run():
-    uvicorn.run("currency_converter.app:app", reload=True)
+    uvicorn.run(
+        "currency_converter.app:app",
+        reload=(not prodution),
+        log_level="info" if prodution else "debug",
+    )
 
 
 if __name__ == "__main__":
