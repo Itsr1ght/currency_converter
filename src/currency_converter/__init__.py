@@ -19,7 +19,3 @@ def run():
         reload=(not prodution),
         log_level="info" if prodution else "debug",
     )
-
-
-if __name__ == "__main__":
-    run()
