@@ -3,7 +3,7 @@ import os
 
 import uvicorn
 
-VERSION = "0.0.2"
+VERSION = "0.0.8"
 
 logging.basicConfig(
     level=logging.DEBUG,
@@ -16,6 +16,7 @@ prodution = os.getenv("PROD") or False
 def run():
     uvicorn.run(
         "currency_converter.app:app",
+        host="0.0.0.0",
         reload=(not prodution),
         log_level="info" if prodution else "debug",
     )
