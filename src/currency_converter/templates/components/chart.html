@@ -1,0 +1,21 @@
+{% macro rate_history_chart() %}
+<section class="box history-card" aria-labelledby="history-title">
+  <div class="history-header">
+    <div>
+      <h2 class="title is-5 mb-2" id="history-title">Exchange rate history</h2>
+      <p class="is-size-7 has-text-grey">Daily reference rate for one unit of the selected source currency.</p>
+    </div>
+    <div class="buttons has-addons period-controls" role="group" aria-label="Chart time period">
+      <button class="button is-small is-link" type="button" data-days="30" aria-pressed="true">1M</button>
+      <button class="button is-small" type="button" data-days="90" aria-pressed="false">3M</button>
+      <button class="button is-small" type="button" data-days="365" aria-pressed="false">1Y</button>
+    </div>
+  </div>
+  <p class="help has-text-grey mt-4" id="history-status" role="status">Loading rate history…</p>
+  <svg class="rate-chart mt-3" id="rate-chart" viewBox="0 0 720 280" role="img" aria-labelledby="chart-title chart-description" hidden>
+    <title id="chart-title">Historical exchange rate</title>
+    <desc id="chart-description">Historical rate chart for the selected currency pair.</desc>
+  </svg>
+  <p class="is-size-7 has-text-grey mt-2" id="history-summary"></p>
+</section>
+{% endmacro %}

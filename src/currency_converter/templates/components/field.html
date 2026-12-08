@@ -1,0 +1,10 @@
+{% macro currency_select(name, label, initial="") %}
+<div class="field currency-field">
+  <label class="label" for="{{ name }}">{{ label }}</label>
+  <div class="control"><div class="select is-medium is-fullwidth">
+    <select id="{{ name }}" name="{{ name }}" data-initial="{{ initial }}" required>
+      <option value="" disabled selected>Loading currencies…</option>
+    </select>
+  </div></div>
+</div>
+{% endmacro %}

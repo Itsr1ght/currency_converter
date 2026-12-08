@@ -1,10 +1,49 @@
+{% extends "base.html" %}
 {% from "components/button.html" import button %}
-
-{% extends 'base.html' %}
-
+{% from "components/field.html" import currency_select %}
+{% from "components/chart.html" import rate_history_chart %}
 
 {% block content %}
-
-{{ button("hello") }}
-
+<main class="converter-page section">
+  <div class="container converter-container">
+    <header class="has-text-centered mb-6">
+      <p class="eyebrow">CURRENCY CONVERTER</p>
+      <h1 class="title is-2 mt-3 mb-3">Currency conversion, made simple.</h1>
+      <p class="subtitle is-6 has-text-grey">Convert currencies with clear, dated reference rates.</p>
+    </header>
+    <section class="box converter-card" aria-labelledby="converter-title">
+      <div class="mb-5">
+        <h2 class="title is-5 mb-2" id="converter-title">Convert currencies</h2>
+        <p class="is-size-7 has-text-grey">Choose a source and target currency, then enter an amount.</p>
+      </div>
+      <form id="converter-form">
+        <div class="field">
+          <label class="label" for="amount">Amount</label>
+          <div class="control"><input class="input is-medium" id="amount" name="amount" type="number" min="0.01" step="any" value="1" required></div>
+        </div>
+        <div class="currency-row">
+          {{ currency_select("from_currency", "From", "USD") }}
+          <button class="button swap-button" id="swap-button" type="button" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+          {{ currency_select("to_currency", "To", "INR") }}
+        </div>
+        {{ button("Convert", "convert-button") }}
+        <p class="help has-text-danger mt-3" id="form-error" role="alert" hidden></p>
+      </form>
+      <div class="conversion-result mt-5" id="conversion-result" aria-live="polite" hidden>
+        <p class="is-size-7 has-text-grey mb-2" id="rate-summary"></p>
+        <p class="result-amount" id="result-amount"></p>
+        <p class="is-size-7 has-text-grey mt-2" id="result-detail"></p>
+      </div>
+      <p class="is-size-7 has-text-grey mt-5">
+        Reference rates by <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>.
+        The rate date is shown with each result.
+      </p>
+    </section>
+    {{ rate_history_chart() }}
+    <footer class="has-text-centered has-text-grey is-size-7 mt-5">
+      &copy; <span id="current-year"></span> Currency Converter
+    </footer>
+  </div>
+</main>
+<script src="/static/js/converter.js?v=2" defer></script>
 {% endblock %}

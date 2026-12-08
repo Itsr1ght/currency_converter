@@ -1,5 +1,3 @@
-{% macro button(text) %}
-<div class = "button is-info">
-  {{ text }}
-</div>
+{% macro button(text, id="submit-button") %}
+<button class="button is-primary is-medium is-fullwidth mt-4" id="{{ id }}" type="submit">{{ text }}</button>
 {% endmacro %}
