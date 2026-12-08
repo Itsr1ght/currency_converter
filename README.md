@@ -8,6 +8,10 @@
   A lightweight web app for converting currencies and viewing recent exchange-rate history.
 </p>
 
+<p align="center">
+  <a href="https://currency-converter-d1v4.onrender.com">Try the live app</a>
+</p>
+
 ## Features
 
 - Convert an amount between supported currencies.
