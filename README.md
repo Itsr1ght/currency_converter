@@ -82,10 +82,6 @@ curl 'http://127.0.0.1:8000/api/history?from_currency=USD&to_currency=INR&days=9
 curl 'http://127.0.0.1:8000/api/currencies'
 ```
 
-## Exchange-rate data
-
-Rates are fetched from the Frankfurter API when a conversion or history request is made, so those features need an internet connection. Frankfurter provides reference rates; they may differ from the prices offered by banks, card issuers, or currency exchanges. Rates are returned with their observation date.
-
 ## Development
 
 Install the project and its dependencies into the uv-managed environment with:
